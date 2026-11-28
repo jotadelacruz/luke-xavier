@@ -216,10 +216,26 @@ em,
   position: sticky;
   top: 0;
   z-index: 40;
+  border-bottom: 1px solid var(--linha);
+}
+/* o desfoque fica num pseudo-elemento: no próprio header ele prenderia o menu fixo dentro dele */
+.header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
   background: rgba(239, 231, 218, 0.92);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--linha);
+}
+.nav {
+  position: relative;
+}
+.brand,
+.nav__burger {
+  position: relative;
+  z-index: 2;
+  transition: color 0.3s;
 }
 .nav {
   display: flex;
@@ -294,18 +310,55 @@ em,
   }
   .nav__links {
     position: fixed;
-    inset: 68px 0 0 0;
+    inset: 0;
+    z-index: 1;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
+    justify-content: flex-start;
     gap: 0;
-    padding: 24px var(--gutter);
-    background: var(--creme);
-    transform: translateX(100%);
-    transition: transform 0.3s ease;
+    padding: 124px var(--gutter) 40px;
+    background: var(--tinta);
+    color: var(--creme);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+  }
+  /* L cursivo gigante no fundo do menu */
+  .nav__links::after {
+    content: "";
+    position: fixed;
+    right: -18%;
+    bottom: -8%;
+    width: 95%;
+    aspect-ratio: 968 / 1142;
+    background: url("../img/logo-l.svg") no-repeat center / contain;
+    opacity: 0.14;
+    pointer-events: none;
+    z-index: -1;
+  }
+  .nav__links li {
+    position: relative;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+  .header.is-open .nav__links li {
+    opacity: 1;
+    transform: none;
+  }
+  .header.is-open .nav__links li:nth-child(2) { transition-delay: 0.05s; }
+  .header.is-open .nav__links li:nth-child(3) { transition-delay: 0.1s; }
+  .header.is-open .nav__links li:nth-child(4) { transition-delay: 0.15s; }
+  .header.is-open .nav__links li:nth-child(5) { transition-delay: 0.2s; }
+  .header.is-open .brand,
+  .header.is-open .nav__burger {
+    color: var(--creme);
   }
   .nav__links li {
     width: 100%;
-    border-bottom: 1px solid var(--linha);
+    border-bottom: 1px solid rgba(239, 231, 218, 0.18);
   }
   .nav__links a {
     display: block;
@@ -330,7 +383,13 @@ em,
     width: 100%;
   }
   .header.is-open .nav__links {
-    transform: none;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.3s ease, visibility 0s;
+  }
+  .nav__links a[aria-current="page"] {
+    color: var(--micanga);
+    font-style: italic;
   }
   .header.is-open .nav__burger span:nth-child(1) {
     transform: translateY(7.5px) rotate(45deg);
@@ -1704,4 +1763,9 @@ em,
   .hanger.is-picked.is-swinging-strong {
     animation: none;
   }
+}
+
+/* esconde o botão de WhatsApp enquanto o menu está aberto */
+body.no-scroll .fab {
+  display: none;
 }
