@@ -24,5 +24,5 @@ window.LUKE_CONTATOS = {
     mensagem: "Oi, Luke! Vim pelo site e quero conversar sobre uma parceria.",
     email: "luke@hapucc.com",
   },
-  instagram: "https://www.instagram.com/", // TODO: perfil do Luke
+  instagram: "https://www.instagram.com/lukexavier_/",
 };
