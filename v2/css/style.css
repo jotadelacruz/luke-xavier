@@ -397,3 +397,10 @@ a.tile.tile--cta::after { content: none; }
   .hero__ctas { flex-wrap: nowrap; }
   .hero__ctas .btn { padding: 0 16px; font-size: 14px; }
 }
+
+/* desconta o aviso de prévia para a capa caber na primeira tela */
+@media (min-width: 721px) {
+  .hero { height: calc(min(100vh, 920px) - 34px); min-height: 620px; }
+  .hero h1 { font-size: clamp(64px, min(7.2vw, 11.5vh), 104px); }
+  .hero__content { padding-bottom: 60px; }
+}
