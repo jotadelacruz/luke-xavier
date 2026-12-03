@@ -1,9 +1,8 @@
 /* ============================================================
    CONTATOS DO LUKE — edite só este arquivo
    ------------------------------------------------------------
-   O Luke usa dois WhatsApps diferentes:
-   - consultoria: atendimento da consultoria de moda
-   - comercial:   publicidade, parcerias e marcas
+   - consultoria: WhatsApp do atendimento da consultoria de moda
+   - comercial:   publicidade e parcerias, só por e-mail (sem WhatsApp)
 
    Número no formato internacional, só dígitos:
    55 + DDD + número  →  ex.: "5553999999999"
@@ -20,8 +19,6 @@ window.LUKE_CONTATOS = {
   },
   comercial: {
     rotulo: "Publicidade e parcerias",
-    whatsapp: "", // TODO: número comercial (publicidade)
-    mensagem: "Oi, Luke! Vim pelo site e quero conversar sobre uma parceria.",
     email: "luke@hapucc.com",
   },
   instagram: "https://www.instagram.com/lukexavier_/",
