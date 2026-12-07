@@ -1,25 +1,24 @@
 /* ============================================================
    CONTATOS DO LUKE — edite só este arquivo
    ------------------------------------------------------------
-   - consultoria: WhatsApp do atendimento da consultoria de moda
-   - comercial:   publicidade e parcerias, só por e-mail (sem WhatsApp)
+   - consultoria: e-mail do atendimento da consultoria de moda
+   - comercial:   e-mail de agenciamento, publicidade e parcerias
 
-   Número no formato internacional, só dígitos:
-   55 + DDD + número  →  ex.: "5553999999999"
-
-   Enquanto o número estiver vazio, os botões levam para a
-   seção de contato do site (nada quebra).
+   Todos os botões do site usam estes endereços.
    ============================================================ */
 
 window.LUKE_CONTATOS = {
   consultoria: {
     rotulo: "Consultoria de moda",
-    whatsapp: "", // TODO: número da consultoria
+    email: "contatolukexavier@gmail.com",
+    assunto: "Consultoria de moda",
     mensagem: "Oi, Luke! Vim pelo site e quero saber mais sobre a consultoria de moda.",
   },
   comercial: {
-    rotulo: "Publicidade e parcerias",
+    rotulo: "Agenciamento e parcerias",
     email: "luke@hapucc.com",
+    assunto: "Parceria com o Luke Xavier",
+    mensagem: "Olá! Vim pelo site e gostaria de conversar sobre uma parceria.",
   },
   instagram: "https://www.instagram.com/lukexavier_/",
 };

@@ -420,3 +420,7 @@ a.tile.tile--cta::after { content: none; }
 
 .brac__bar .chip { white-space: nowrap; }
 @media (max-width: 720px) { .brac__phrase { font-size: 22px; line-height: 1.1; } }
+
+/* endereços de e-mail na seção de contato */
+.addr { font-size: 19px; font-weight: 600; margin: 0 0 16px; overflow-wrap: anywhere; }
+.cc button.btn { font-family: inherit; cursor: pointer; }

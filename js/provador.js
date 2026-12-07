@@ -62,9 +62,9 @@
       return "<div><b>" + p[1] + "</b><span>" + p[2] + "</span></div>";
     }).join("");
     var a = root.querySelector("[data-look-whats]");
-    var url = window.linkWhats && window.linkWhats("consultoria",
+    var url = window.linkContato && window.linkContato("consultoria",
       "Oi, Luke! Montei este look no seu site: " + textoLook() + ". Quero montar o meu com você.");
-    if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
+    if (url) a.href = url;
   }
 
   function escolher(f, i, animar) {

@@ -2,20 +2,38 @@
   "use strict";
   var C = window.LUKE_CONTATOS || {};
 
-  /* dois WhatsApps: cada botão vai para o seu. Sem número, leva ao contato. */
-  window.linkWhats = function (tipo, mensagem) {
+  /* dois e-mails: consultoria e agenciamento. Cada botão abre uma mensagem já preenchida. */
+  window.linkContato = function (tipo, mensagem) {
     var c = C[tipo];
-    if (!c || !c.whatsapp) return null;
-    return "https://wa.me/" + String(c.whatsapp).replace(/\D/g, "") + "?text=" + encodeURIComponent(mensagem || c.mensagem || "");
+    if (!c || !c.email) return null;
+    return "mailto:" + c.email + "?subject=" + encodeURIComponent(c.assunto || "Contato pelo site") +
+      "&body=" + encodeURIComponent(mensagem || c.mensagem || "");
   };
   document.querySelectorAll("[data-contato]").forEach(function (el) {
-    var url = window.linkWhats(el.getAttribute("data-contato"));
-    if (url) { el.href = url; el.target = "_blank"; el.rel = "noopener"; }
+    var url = window.linkContato(el.getAttribute("data-contato"));
+    if (url) el.href = url;
     else if (!el.getAttribute("href")) el.setAttribute("href", "#contato");
   });
+  /* endereços escritos na página (para quem não usa programa de e-mail) */
+  document.querySelectorAll("[data-endereco]").forEach(function (el) {
+    var c = C[el.getAttribute("data-endereco")];
+    if (c && c.email) el.textContent = c.email;
+  });
+  document.querySelectorAll("[data-copiar]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var c = C[b.getAttribute("data-copiar")];
+      if (!c || !navigator.clipboard) return;
+      var texto = b.textContent;
+      navigator.clipboard.writeText(c.email).then(function () {
+        b.textContent = "Copiado!";
+        setTimeout(function () { b.textContent = texto; }, 1800);
+      });
+    });
+  });
+  /* botão de e-mail da área de marcas */
   document.querySelectorAll("[data-email]").forEach(function (el) {
-    var e = C.comercial && C.comercial.email;
-    if (e) el.href = "mailto:" + e;
+    var url = window.linkContato("comercial");
+    if (url) el.href = url;
   });
   document.querySelectorAll("[data-instagram]").forEach(function (el) {
     if (C.instagram) { el.href = C.instagram; el.target = "_blank"; el.rel = "noopener"; }
